@@ -23,10 +23,8 @@ description: >-
 # Describe the event as a whole, not one year. Remove lines you don't
 # want, or delete "facts:" entirely.
 facts:
-  - icon: "🗓️"
-    text: "Every December"
   - icon: "📍"
-    text: "Example City"
+    text: "Copenhagen"
 
 # The homepage button leads to the current edition. Its default text is
 # "Join us in YEAR →" (upcoming edition) or "Relive YEAR →" (past edition).
@@ -34,7 +32,7 @@ facts:
 # button: "See this year's edition →"
 
 # Colour palette: sage (default) | terracotta | berry
-palette: sage
+palette: berry
 
 # Optional: use your own main colour instead (any CSS colour)
 # accent: "#2563eb"
@@ -85,7 +83,7 @@ pages:
 sections:
   - heading: "About"
     text: |
-      Example Workshop brings together researchers and practitioners for a day
+      DSAR Day brings together researchers and practitioners for a day
       of talks, short presentations and discussion.
 
       Replace this text with a description of **your** event.

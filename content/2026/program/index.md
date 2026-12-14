@@ -1,8 +1,9 @@
+
 ---
 title: "Workshop Program"
 description: "Program of the 2026 edition"
 ---
 
-The program of the first edition.
+A one-day program of talks, short presentations and discussion.
 
 {{< workshop-program >}}

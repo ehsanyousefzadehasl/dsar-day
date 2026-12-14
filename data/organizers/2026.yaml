@@ -1,17 +1,11 @@
 # ==================================================
-# ORGANIZERS AND SUPPORTERS — 2026 (demo past edition)
+# ORGANIZERS AND SUPPORTERS — 2026
+# ==================================================
+# NEW EDITION: copy this file to data/organizers/NEW_YEAR.yaml.
+# Images: put them in static/images/... and write the path
+# without a leading slash, e.g. "images/organizers/2026/name.jpg".
 # ==================================================
 
-organizers:
-  - name: "Riley Organizer"
-    affiliation: "Example University"
-    role: "General Chair"
+organizers: []
 
-  - name: "Morgan Helper"
-    affiliation: "Sample Research Lab"
-    role: "Local Arrangements"
-
-supporters:
-  - name: "Example Foundation"
-    website: "https://example.org"
-    logo: "images/placeholders/logo.svg"
+supporters: []

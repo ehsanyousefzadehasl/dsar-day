@@ -13,19 +13,12 @@
 # Never delete previous editions; they form the archive.
 # ==================================================
 
-current: "2027"
+current: "2026"
 
 editions:
-  - year: "2027"
-    status: upcoming
-    theme: "Building Bridges Between Research and Practice"
-    location: "Example City, Country"
-    date: "Date to be announced"
-    audience: "20–25 participants"
-
   - year: "2026"
-    status: past
-    theme: "The First Edition"
-    location: "Example City, Country"
-    date: "15 June 2026"
-    audience: "20 participants"
+    status: upcoming
+    theme: ""
+    location: "Copenhagen"
+    date: "To be announced"
+    audience: ""
