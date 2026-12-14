@@ -1,0 +1,37 @@
+# ==================================================
+# INVITED SPEAKERS — 2027
+# ==================================================
+# NEW EDITION: copy this file to data/speakers/NEW_YEAR.yaml.
+# Add only speakers who have confirmed.
+#
+# Fields:
+#   name, affiliation        required
+#   talk                     optional talk title
+#   website                  optional link
+#   image                    optional photo, e.g. "images/speakers/2027/name.jpg"
+#                            (no leading slash; without image, the initial is shown)
+#
+# No speakers yet? Use:  speakers: []
+# ==================================================
+
+speakers:
+  - name: "Alex Example"
+    affiliation: "Example University"
+    talk: "Opening Perspectives"
+    website: "https://example.org"
+    image: "images/placeholders/person.svg"
+
+  - name: "Sam Sample"
+    affiliation: "Institute of Examples"
+    talk: "Lessons from Practice"
+    website: "https://example.org"
+    image: "images/placeholders/person.svg"
+
+  - name: "Jordan Demo"
+    affiliation: "Sample Research Lab"
+    talk: "Open Problems and Directions"
+    website: "https://example.org"
+
+  - name: "Taylor Placeholder"
+    affiliation: "Example Company"
+    talk: "From Research to Product"

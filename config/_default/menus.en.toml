@@ -1,0 +1,30 @@
+# ==================================================
+# NAVIGATION
+#
+# You normally do NOT need to edit this file.
+# YEAR_TOKEN is replaced with the current year from data/editions.yaml.
+# The pages under "Current Edition" (Speakers, Program, ...) come from
+# the "pages:" list in data/site.yaml.
+# ==================================================
+
+[[main]]
+  name = "Home"
+  url = "/"
+  weight = 10
+
+[[main]]
+  identifier = "edition"
+  name = "Current Edition (YEAR_TOKEN)"
+  url = "/YEAR_TOKEN/"
+  weight = 20
+
+[[main]]
+  name = "Overview"
+  parent = "edition"
+  url = "/YEAR_TOKEN/"
+  weight = 10
+
+[[main]]
+  name = "All Editions"
+  pageRef = "editions"
+  weight = 30

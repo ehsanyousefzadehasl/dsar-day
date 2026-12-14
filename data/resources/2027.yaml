@@ -1,0 +1,30 @@
+
+# Workshop resources
+#
+# ANNUAL UPDATE:
+# Create a NEW_YEAR.yaml for each edition.
+# Add links only when materials are available.
+# Leave unused categories empty.
+
+presentations: []
+# - title: "Example Presentation"
+#   author: "Alex Example"
+#   url: "/files/2027/presentations/example.pdf"
+
+videos: []
+# - title: "Invited Talk: Example Topic"
+#   speaker: "Sam Example"
+#   url: "https://www.youtube.com/watch?v=VIDEO_ID"
+
+reports: []
+# - title: "Workshop Summary and Research Directions"
+#   description: "Key challenges, discussion outcomes, and potential collaborations."
+#   url: "/files/2027/reports/workshop-summary.pdf"
+
+links:
+  - title: "Hugo documentation"
+    description: "The static site generator behind this template."
+    url: "https://gohugo.io/documentation/"
+# - title: "Related Project"
+#   description: "Software and research artifacts discussed during the workshop."
+#   url: "https://github.com/example/project"

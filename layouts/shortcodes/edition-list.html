@@ -1,0 +1,126 @@
+{{/*
+  EDITION ARCHIVE ("All Editions" page)
+
+  Reads every edition from data/editions.yaml.
+  - The current edition and upcoming ones are shown first,
+    past editions below them.
+  - Banner: static/images/editions/YEAR.jpg (optional).
+  - Quick links: the pages from data/site.yaml (pages) that
+    exist for that year.
+
+  No yearly changes needed here.
+*/}}
+
+{{ $current := hugo.Data.editions.current }}
+{{ $all := sort hugo.Data.editions.editions "year" "desc" }}
+{{ $past := where $all "status" "past" }}
+{{ $active := where $all "status" "ne" "past" }}
+
+<style>
+  .ed-group-title {
+    margin: 40px 0 0;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--w-muted);
+  }
+  .ed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 20px;
+    margin: 16px 0 10px;
+  }
+  .ed-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--w-soft);
+    transition: transform .2s ease;
+  }
+  .ed-card:hover { transform: translateY(-3px); }
+  .ed-card.is-current { box-shadow: 0 0 0 2px var(--w-accent); }
+  .ed-banner {
+    position: relative;
+    height: 150px;
+    background: linear-gradient(135deg, var(--w-tint), var(--w-accent));
+  }
+  .ed-banner img { width: 100%; height: 100%; object-fit: cover; margin: 0; }
+  .ed-badge {
+    position: absolute; top: 14px; left: 14px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: .75rem; font-weight: 700;
+    background: var(--w-accent); color: #fff;
+  }
+  .ed-badge.past { background: #fff; color: var(--w-ink); }
+  .ed-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .ed-body h2 { margin: 0 0 6px; font-size: 1.8rem; font-weight: 800; color: var(--w-ink); }
+  .ed-theme { margin: 0 0 8px; font-weight: 600; line-height: 1.5; color: var(--w-accent-dark); }
+  .ed-meta { margin: 0; font-size: .9rem; color: var(--w-muted); }
+  .ed-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+  .ed-links a {
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #fff;
+    font-size: .82rem; font-weight: 600;
+    color: var(--w-accent-dark);
+    text-decoration: none !important;
+  }
+  .dark .ed-links a, .dark .ed-badge.past { background: var(--w-tint); color: var(--w-ink); }
+  .ed-explore {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 16px;
+    font-weight: 700;
+    color: var(--w-accent) !important;
+    text-decoration: none !important;
+  }
+</style>
+
+{{ $groups := slice
+  (dict "title" "Current & upcoming" "items" $active)
+  (dict "title" "Past editions" "items" $past) }}
+
+{{ range $groups }}
+  {{ $title := .title }}
+  {{ with .items }}
+  <h2 class="ed-group-title">{{ $title }}</h2>
+  <div class="ed-grid">
+    {{ range . }}
+      {{ $year := .year }}
+      {{ $isPast := eq .status "past" }}
+      {{ $photo := printf "images/editions/%s.jpg" $year }}
+      <article class="ed-card{{ if eq $year $current }} is-current{{ end }}">
+        <div class="ed-banner">
+          {{ if fileExists (printf "static/%s" $photo) }}
+            <img src="{{ $photo | relURL }}" alt="" loading="lazy">
+          {{ end }}
+          <span class="ed-badge{{ if $isPast }} past{{ end }}">
+            {{ if eq $year $current }}Current{{ else if $isPast }}Past{{ else }}Upcoming{{ end }}
+          </span>
+        </div>
+        <div class="ed-body">
+          <h2>{{ $year }}</h2>
+          {{ with .theme }}<p class="ed-theme">{{ . }}</p>{{ end }}
+          <p class="ed-meta">{{ .location }}{{ with .date }} · {{ . }}{{ end }}</p>
+
+          <div class="ed-links">
+            {{/* Past editions keep all their pages; "show: false" only affects current/upcoming */}}
+            {{ $pages := cond $isPast hugo.Data.site.pages (where hugo.Data.site.pages "show" "ne" false) }}
+            {{ range $pages }}
+              {{ $label := .title }}
+              {{ with site.GetPage (printf "/%s/%s" $year .id) }}
+                <a href="{{ .RelPermalink }}">{{ $label }}</a>
+              {{ end }}
+            {{ end }}
+          </div>
+
+          <a class="ed-explore" href="{{ printf "%s/" $year | relURL }}">Explore {{ $year }} →</a>
+        </div>
+      </article>
+    {{ end }}
+  </div>
+  {{ end }}
+{{ end }}

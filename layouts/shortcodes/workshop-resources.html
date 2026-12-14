@@ -1,0 +1,51 @@
+{{/*
+  RESOURCES
+
+  Reads data/resources/YEAR.yaml (YEAR = the folder of the page).
+  Styles: assets/css/custom.css.
+
+  No yearly changes needed here.
+*/}}
+
+{{ $year := .Page.Section }}
+{{ $data := index hugo.Data.resources $year }}
+
+{{ with $data }}
+  {{ $categories := slice
+    (dict "title" "Presentations" "items" .presentations "icon" "📄")
+    (dict "title" "Recordings" "items" .videos "icon" "🎬")
+    (dict "title" "Reports and summaries" "items" .reports "icon" "📝")
+    (dict "title" "Links" "items" .links "icon" "🔗")
+  }}
+  {{ $has := false }}
+
+  {{ range $categories }}
+    {{ with .items }}
+      {{ $has = true }}
+    {{ end }}
+    {{ if .items }}
+      <h2 class="w-section-title"><span class="w-icon" aria-hidden="true">{{ .icon }}</span>{{ .title }}</h2>
+      <div class="w-cards w-wide">
+        {{ range .items }}
+          <article class="w-card">
+            <h3>{{ .title }}</h3>
+            {{ with .author }}<p class="w-muted">{{ . }}</p>{{ end }}
+            {{ with .speaker }}<p class="w-muted">{{ . }}</p>{{ end }}
+            {{ with .description }}<p>{{ . }}</p>{{ end }}
+            {{ with .url }}
+              {{/* Local files (e.g. "files/2027/talk.pdf") get the site's base path */}}
+              {{ $href := cond (or (hasPrefix . "http://") (hasPrefix . "https://")) . (relURL .) }}
+              <a class="w-pill-link" href="{{ $href }}" target="_blank" rel="noopener noreferrer">Open →</a>
+            {{ end }}
+          </article>
+        {{ end }}
+      </div>
+    {{ end }}
+  {{ end }}
+
+  {{ if not $has }}
+    <p class="w-note">Slides, summaries and other materials will be shared here after the event.</p>
+  {{ end }}
+{{ else }}
+  <p class="w-note">Materials will be shared here after the event.</p>
+{{ end }}

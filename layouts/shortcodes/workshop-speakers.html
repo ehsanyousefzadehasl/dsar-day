@@ -1,0 +1,36 @@
+{{/*
+  SPEAKER CARDS
+
+  Reads data/speakers/YEAR.yaml (YEAR = the folder of the page,
+  e.g. content/2027/speakers/ -> 2027).
+  Styles: assets/css/custom.css ("People").
+
+  No yearly changes needed here.
+*/}}
+
+{{ $year := .Page.Section }}
+{{ $data := index hugo.Data.speakers $year }}
+
+{{ with $data.speakers }}
+  <div class="w-people w-wide">
+    {{ range . }}
+      <article class="w-person">
+        <div class="w-avatar">
+          {{ with .image }}
+            <img src="{{ . | relURL }}" alt="Portrait" loading="lazy">
+          {{ else }}
+            {{ substr .name 0 1 | upper }}
+          {{ end }}
+        </div>
+        <h3>{{ .name }}</h3>
+        {{ with .affiliation }}<p class="w-person-meta">{{ . }}</p>{{ end }}
+        {{ with .talk }}<p class="w-talk">{{ . }}</p>{{ end }}
+        {{ with .website }}
+          <a class="w-pill-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">Profile →</a>
+        {{ end }}
+      </article>
+    {{ end }}
+  </div>
+{{ else }}
+  <p>Speakers will be announced soon.</p>
+{{ end }}

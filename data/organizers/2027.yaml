@@ -1,0 +1,28 @@
+# ==================================================
+# ORGANIZERS AND SUPPORTERS — 2027
+# ==================================================
+# NEW EDITION: copy this file to data/organizers/NEW_YEAR.yaml.
+# Images: put them in static/images/... and write the path
+# without a leading slash, e.g. "images/organizers/2027/name.jpg".
+# ==================================================
+
+organizers:
+  - name: "Riley Organizer"
+    affiliation: "Example University"
+    role: "General Chair"
+    website: "https://example.org"
+    image: "images/placeholders/person.svg"
+
+  - name: "Casey Coordinator"
+    affiliation: "Institute of Examples"
+    role: "Program Chair"
+    website: "https://example.org"
+
+supporters:
+  - name: "Example Foundation"
+    website: "https://example.org"
+    logo: "images/placeholders/logo.svg"
+
+  - name: "Sample Institute"
+    website: "https://example.org"
+    logo: "images/placeholders/logo.svg"

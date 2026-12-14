@@ -1,0 +1,67 @@
+{{/*
+  PARTICIPATION
+
+  Reads data/participation/YEAR.yaml (YEAR = the folder of the page).
+  Styles: assets/css/custom.css.
+
+  No yearly changes needed here.
+*/}}
+
+{{ $year := .Page.Section }}
+{{ $data := index hugo.Data.participation $year }}
+
+{{ with $data }}
+<div class="w-cards w-wide">
+
+  <section class="w-card">
+    <h2><span class="w-icon" aria-hidden="true">🎟️</span>Registration</h2>
+    {{ if and (eq .registration.status "open") .registration.url }}
+      <p>Registration is open.</p>
+    {{ else if eq .registration.status "closed" }}
+      <p>Registration is closed.</p>
+    {{ else }}
+      <p class="w-muted">Registration details will be announced soon.</p>
+    {{ end }}
+    {{ with .registration.capacity }}<p><strong>Capacity:</strong> {{ . }}</p>{{ end }}
+    {{ with .registration.deadline }}<p><strong>Deadline:</strong> {{ . }}</p>{{ end }}
+    {{ with .registration.fee }}<p><strong>Fee:</strong> {{ . }}</p>{{ end }}
+    {{ if and (eq .registration.status "open") .registration.url }}
+      <a class="w-button" href="{{ .registration.url }}" target="_blank" rel="noopener noreferrer">Register →</a>
+    {{ end }}
+  </section>
+
+  {{ with .venue }}
+  <section class="w-card">
+    <h2><span class="w-icon" aria-hidden="true">📍</span>Venue</h2>
+    {{ with .name }}<p><strong>{{ . }}</strong></p>{{ end }}
+    {{ with .address }}<p>{{ . }}</p>{{ end }}
+    {{ with .city }}<p>{{ . }}</p>{{ end }}
+    {{ with .map_url }}<a class="w-pill-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">View map →</a>{{ end }}
+  </section>
+  {{ end }}
+
+  {{ with .travel.information }}
+  <section class="w-card">
+    <h2><span class="w-icon" aria-hidden="true">🚆</span>Travel</h2>
+    <p>{{ . }}</p>
+  </section>
+  {{ end }}
+
+  {{ with .accessibility.information }}
+  <section class="w-card">
+    <h2><span class="w-icon" aria-hidden="true">♿</span>Accessibility</h2>
+    <p>{{ . }}</p>
+  </section>
+  {{ end }}
+
+  {{ with .contact.email }}
+  <section class="w-card">
+    <h2><span class="w-icon" aria-hidden="true">✉️</span>Contact</h2>
+    <p>Questions? Write to <a href="mailto:{{ . }}">{{ . }}</a>.</p>
+  </section>
+  {{ end }}
+
+</div>
+{{ else }}
+  <p>Participation details will be announced soon.</p>
+{{ end }}

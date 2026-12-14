@@ -1,0 +1,31 @@
+# ==================================================
+# WORKSHOP EDITIONS
+# ==================================================
+#
+# ADDING A NEW EDITION:
+# 1. Add it to the list below.
+# 2. Set "current" to its year.
+# 3. Mark the previous edition as status: past.
+# 4. Create content/NEW_YEAR/ (copy the folder of an earlier year)
+#    and data files like data/program/NEW_YEAR.yaml.
+#
+# status: upcoming | past
+# Never delete previous editions; they form the archive.
+# ==================================================
+
+current: "2027"
+
+editions:
+  - year: "2027"
+    status: upcoming
+    theme: "Building Bridges Between Research and Practice"
+    location: "Example City, Country"
+    date: "Date to be announced"
+    audience: "20–25 participants"
+
+  - year: "2026"
+    status: past
+    theme: "The First Edition"
+    location: "Example City, Country"
+    date: "15 June 2026"
+    audience: "20 participants"
